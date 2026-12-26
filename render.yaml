@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: mealconnect-ads
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: MC_DB_PATH
+        value: data/mealconnect.db
+      - key: MC_UPLOAD_DIR
+        value: uploads
+      - key: MC_DIST_DIR
+        value: /app/frontend/dist
+# Optional persistent storage (requires Render paid Starter plan or higher):
+#   Uncomment below and change MC_DB_PATH=/var/data/mealconnect.db & MC_UPLOAD_DIR=/var/data/uploads
+#   disk:
+#     name: mealconnect-data
+#     mountPath: /var/data
+#     sizeGB: 1

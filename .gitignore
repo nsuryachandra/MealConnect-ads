@@ -1,0 +1,34 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.*
+
+# Logs & temporary error outputs
+*.log
+*.err
+
+# Frontend dependencies & build outputs (built cleanly in Docker / Render)
+frontend/node_modules/
+frontend/dist/
+
+# Compiled C++ binaries & object files
+backend/*.exe
+backend/mealconnect
+backend/*.o
+backend/*.obj
+backend/*.out
+
+# SQLite transient WAL/SHM journal files (keep main seeded backend/data/mealconnect.db)
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/data/*.db-journal
+
+# User-uploaded images during local runs (keep uploads folder structure)
+backend/uploads/*
+!backend/uploads/.gitkeep
