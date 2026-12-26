@@ -22,6 +22,7 @@ import { api } from '../../lib/api';
 import {
   URGENCY,
   categoryLabel,
+  collectionPrefOptions,
   fmtDateTime,
   fmtNumber,
   isRequestable,
@@ -67,6 +68,18 @@ export default function FoodDetails() {
 
   const [nonce, setNonce] = useState(0);
 
+  const prefOptions = useMemo(
+    () => collectionPrefOptions(donation?.deadlineAt),
+    [donation?.deadlineAt]
+  );
+
+  useEffect(() => {
+    if (!prefOptions.length) return;
+    if (!prefOptions.some((opt) => opt.value === collectionPref)) {
+      setCollectionPref(prefOptions[0].value);
+    }
+  }, [prefOptions, collectionPref]);
+
   const retryLoad = useCallback(() => setNonce((n) => n + 1), []);
 
   useEffect(() => {
@@ -80,6 +93,8 @@ export default function FoodDetails() {
         if (!active) return;
         setDonation(result.donation);
         setQuantity(Math.min(5, Math.max(1, result.donation.availableQty)));
+        const opts = collectionPrefOptions(result.donation.deadlineAt);
+        if (opts.length) setCollectionPref(opts[0].value);
       })
       .catch((err) => {
         if (!active) return;
@@ -441,11 +456,7 @@ export default function FoodDetails() {
               <Field label="Collection preference" style={{ marginTop: 12 }}>
                 <Select
                   value={collectionPref}
-                  options={[
-                    { value: 'today', label: 'I can collect today' },
-                    { value: 'tomorrow', label: 'Tomorrow morning works best' },
-                    { value: 'flexible', label: 'Flexible — call to arrange' },
-                  ]}
+                  options={prefOptions}
                   onChange={setCollectionPref}
                   ariaLabel="Collection preference"
                 />

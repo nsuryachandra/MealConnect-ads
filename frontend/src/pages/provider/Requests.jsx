@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { api } from '../../lib/api';
-import { URGENCY, fmtDateTime, plural } from '../../lib/format';
+import { URGENCY, collectionPrefLabel, fmtDateTime, plural } from '../../lib/format';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   AnimatedCheck,
@@ -464,7 +464,7 @@ export default function Requests() {
               <div className="field" style={{ marginTop: 14 }}>
                 <span className="field-label">Collection preference</span>
                 <p className="small muted">
-                  {acceptTarget.collectionPref || 'No preference shared'} · Collect by{' '}
+                  {collectionPrefLabel(acceptTarget.collectionPref) || 'No preference shared'} · Collect by{' '}
                   {fmtDateTime(acceptTarget.deadlineAt)}
                 </p>
               </div>

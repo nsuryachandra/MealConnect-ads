@@ -13,7 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { api } from '../../lib/api';
-import { fmtDateTime, plural } from '../../lib/format';
+import { collectionPrefLabel, fmtDateTime, plural } from '../../lib/format';
 import { MagneticButton, SpotlightTiltCard } from '../../components/Motion';
 import {
   Countdown,
@@ -317,7 +317,7 @@ export default function NgoCollections() {
               <div className="fact-label">
                 <Clock size={12} /> Collection preference
               </div>
-              <div className="fact-value">{detail.collectionPref || 'Not specified'}</div>
+              <div className="fact-value">{collectionPrefLabel(detail.collectionPref) || 'Not specified'}</div>
             </div>
             <div className="fact">
               <div className="fact-label">

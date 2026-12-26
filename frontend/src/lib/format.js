@@ -239,3 +239,49 @@ export function isRequestable(donation) {
     donation.deadlineAt > Math.floor(Date.now() / 1000)
   );
 }
+
+const COLLECTION_PREF_LABELS = {
+  immediate: 'Within 30 mins (urgent pickup)',
+  before_deadline: 'Right before expiry deadline',
+  call_now: 'On the way — call to confirm',
+  within_2h: 'Within the next 1–2 hours',
+  today: 'I can collect today',
+  tomorrow: 'Tomorrow morning works best',
+  flexible: 'Flexible — call to arrange',
+};
+
+export function collectionPrefOptions(deadlineAt) {
+  const nowSec = Math.floor(Date.now() / 1000);
+  const hoursLeft = deadlineAt ? (deadlineAt - nowSec) / 3600 : 24;
+  const tomorrowMorning = new Date();
+  tomorrowMorning.setDate(tomorrowMorning.getDate() + 1);
+  tomorrowMorning.setHours(6, 0, 0, 0);
+  const allowsTomorrow = deadlineAt
+    ? deadlineAt * 1000 >= tomorrowMorning.getTime()
+    : hoursLeft > 12;
+
+  if (hoursLeft <= 1.5) {
+    return [
+      { value: 'immediate', label: COLLECTION_PREF_LABELS.immediate },
+      { value: 'before_deadline', label: COLLECTION_PREF_LABELS.before_deadline },
+      { value: 'call_now', label: COLLECTION_PREF_LABELS.call_now },
+    ];
+  }
+  if (!allowsTomorrow) {
+    return [
+      { value: 'within_2h', label: COLLECTION_PREF_LABELS.within_2h },
+      { value: 'today', label: 'Later today before deadline' },
+      { value: 'flexible', label: 'Flexible today — call to arrange' },
+    ];
+  }
+  return [
+    { value: 'today', label: COLLECTION_PREF_LABELS.today },
+    { value: 'tomorrow', label: COLLECTION_PREF_LABELS.tomorrow },
+    { value: 'flexible', label: COLLECTION_PREF_LABELS.flexible },
+  ];
+}
+
+export function collectionPrefLabel(value) {
+  if (!value) return '';
+  return COLLECTION_PREF_LABELS[value] || value;
+}
